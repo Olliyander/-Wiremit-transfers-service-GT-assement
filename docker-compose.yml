@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    environment:
+      DATABASE_PATH: /data/transfers.db   # the database file, kept in the volume below
+    ports:
+      - "8000:8000"
+    volumes:
+      - dbdata:/data
+
+volumes:
+  dbdata:
